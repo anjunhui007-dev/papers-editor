@@ -133,3 +133,22 @@ body[data-study]:not([data-study="edit"]) .block{border-color:transparent;user-s
 #blocks td[data-table-selected="1"],#blocks th[data-table-selected="1"]{outline:2px solid #408f77;outline-offset:-2px}
 @media(max-width:550px){.table-quick button{min-height:38px;padding:8px 10px}.table-cell-label{font-size:12px}#tableControls{overflow:visible}}
 }
+
+/* Physical PDF sheets are measured before the print dialog and are independent of canvas zoom. */
+#printDocument.pdf-layout.pdf-measuring{display:block!important;position:fixed!important;left:-100000px!important;top:0!important;visibility:hidden!important;pointer-events:none!important;width:var(--pdf-measure-width)!important;max-width:none!important;height:auto!important;overflow:visible!important;zoom:1!important;transform:none!important}
+#printDocument.pdf-layout .pdf-page{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;position:static!important;line-height:var(--line-height)}
+#printDocument.pdf-layout .pdf-columns{display:grid;align-items:start;gap:12mm;width:100%;min-width:0}
+#printDocument.pdf-layout .pdf-column{display:flow-root;min-width:0;max-width:100%;overflow:visible;box-sizing:border-box}
+#printDocument.pdf-layout .print-block{min-width:0;max-width:100%;margin:2px 0;overflow:visible}
+#printDocument.pdf-layout .editable{min-height:0;max-width:100%;padding:2px 0;overflow:visible!important;overflow-wrap:anywhere;white-space:pre-wrap;line-height:var(--line-height)}
+#printDocument.pdf-layout .editable table{width:100%!important;max-width:100%!important;table-layout:fixed;box-sizing:border-box;white-space:normal}
+#printDocument.pdf-layout .editable td,#printDocument.pdf-layout .editable th{min-width:0!important;overflow-wrap:anywhere!important;padding:4px 6px;box-sizing:border-box}
+#printDocument.pdf-layout .editable img{display:block;max-width:100%!important;object-fit:contain}
+@media print{
+ html,body{position:static!important;inset:auto!important;zoom:1!important;max-width:none!important;width:auto!important;height:auto!important;overflow:visible!important}
+ #printDocument.pdf-layout{width:var(--pdf-measure-width)!important;max-width:100%!important;visibility:visible!important;position:static!important;inset:auto!important;overflow:visible!important;zoom:1!important;transform:none!important}
+ #printDocument.pdf-layout .pdf-page{page-break-before:auto!important;break-before:auto!important;page-break-after:always!important;break-after:page!important;page-break-inside:avoid!important;break-inside:avoid!important}
+ #printDocument.pdf-layout .pdf-page:last-child{page-break-after:auto!important;break-after:auto!important}
+ #printDocument.pdf-layout .pdf-column{page-break-inside:avoid!important;break-inside:avoid!important}
+ #printDocument.pdf-layout .print-block,#printDocument.pdf-layout table,#printDocument.pdf-layout tr{page-break-inside:avoid!important;break-inside:avoid!important}
+}
